@@ -1,6 +1,6 @@
 // One-off: re-send every Resend received email to TO. Dry run unless --send.
 // node --env-file=<path to .env.local> scripts/forward-received.mjs [--send]
-const TO = 'mjunaidi@serviqsolutions.com'
+const TO = 'mjunaidi@serviqsystems.com'
 const FROM = 'admin@serviqfm.com'
 const send = process.argv.includes('--send')
 const key = process.env.RESEND_API_KEY
@@ -35,7 +35,7 @@ for (const { id } of emails.reverse()) { // oldest first
     const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>')
     await api('/emails', {
       method: 'POST',
-      headers: { 'Idempotency-Key': `export2-${id}` }, // re-running within 24h sends no duplicates; bump the prefix to deliberately resend
+      headers: { 'Idempotency-Key': `export3-${id}` }, // re-running within 24h sends no duplicates; bump the prefix to deliberately resend
       body: JSON.stringify({
         from: FROM,
         to: TO,
