@@ -4,7 +4,7 @@ import { createHmac, timingSafeEqual } from 'crypto'
 import { NextRequest, NextResponse } from 'next/server'
 
 const INBOX = 'admin@serviqfm.com'
-const FORWARD_TO = 'mjunaidi@serviqsolutions.com'
+const FORWARD_TO = 'mjunaidi@serviqsystems.com'
 
 // Svix scheme: HMAC-SHA256 over "id.timestamp.body", 5 minute replay window.
 function verified(body: string, headers: Headers, secret: string) {

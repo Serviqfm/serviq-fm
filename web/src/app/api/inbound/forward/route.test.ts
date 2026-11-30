@@ -38,12 +38,12 @@ describe('inbound forward webhook', () => {
     const [url, init] = fetchMock.mock.calls[2]
     expect(url).toBe('https://api.resend.com/emails')
     expect(init.headers['Idempotency-Key']).toBe('inbound-e1')
-    expect(JSON.parse(init.body)).toMatchObject({ to: 'mjunaidi@serviqsolutions.com', reply_to: 'a@example.com', subject: 'Fwd: Hi' })
+    expect(JSON.parse(init.body)).toMatchObject({ to: 'mjunaidi@serviqsystems.com', reply_to: 'a@example.com', subject: 'Fwd: Hi' })
   })
 
   it('skips other recipients and mail from the destination', async () => {
     await POST(request({ ...mail, to: ['other@serviqfm.com'] }))
-    await POST(request({ ...mail, from: 'M <mjunaidi@serviqsolutions.com>' }))
+    await POST(request({ ...mail, from: 'M <mjunaidi@serviqsystems.com>' }))
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
